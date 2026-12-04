@@ -11,7 +11,7 @@ def transform(raw):
         df.columns = df.columns.str.lower()  
         df["magnitude"] = df["magnitude"].astype(float)
         df["datetime"] = pd.to_datetime(df["datetime"])
-        df["tanggal"] = pd.to_datetime(df["tanggal"]).dt.date
+        df["tanggal"] = df["datetime"].dt.tz_convert("Asia/Jakarta").dt.date
         df["jam"] = df["jam"].str.replace(" WIB", "")
         df["jam"] = pd.to_datetime(df["jam"], format="%H:%M:%S").dt.time
         logger.info("transform berhasil jumlah: %s", len(df))
